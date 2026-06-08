@@ -17,6 +17,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
+        'role',
     ];
 
     protected $hidden = [
@@ -35,5 +36,15 @@ class User extends Authenticatable implements MustVerifyEmail
     public function brands(): HasMany
     {
         return $this->hasMany(Brand::class);
+    }
+
+    public function telephonyWorkspaces(): HasMany
+    {
+        return $this->hasMany(TelephonyWorkspace::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }

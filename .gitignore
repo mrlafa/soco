@@ -17,6 +17,7 @@
 /storage/logs/*
 !/storage/logs/.gitignore
 /vendor
+/database/*.sqlite
 .env
 .env.backup
 .env.production

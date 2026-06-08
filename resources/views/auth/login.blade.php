@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - Nuvek Social AI</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if (file_exists(public_path('build/manifest.json')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
 </head>
 <body class="grid min-h-screen place-items-center bg-slate-950 p-6 text-slate-900">
     <form method="POST" action="{{ route('login') }}" class="w-full max-w-md rounded bg-white p-8 shadow-xl">
